@@ -99,7 +99,7 @@ client.DeleteImposter(port);
 Stubs
 - Behaviors
 
-Reponses
+Responses
 - All response types other than "is"
 
 Predicates
