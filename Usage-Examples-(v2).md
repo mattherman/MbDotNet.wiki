@@ -6,7 +6,7 @@ This example shows how to create an HTTP imposter on port 8080. Currently only H
 
 ```
 var client = new MountebankClient();
-var imposter = client.CreateHttpImposter(8080, Protocol.Http);
+var imposter = client.CreateHttpImposter(8080);
 client.Submit();
 ```
 
