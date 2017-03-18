@@ -2,7 +2,7 @@ The following examples are for version 3.X.X of the package. If you are still us
 
 ### Creating Imposters ###
 
-This example shows how to create an HTTP imposter on port 8080. Currently only HTTP and TCP imposters are supported.
+This example shows how to create an HTTP imposter on port 8080. All imposter types are supported except for SMTP.
 
 ```
 var client = new MountebankClient();
