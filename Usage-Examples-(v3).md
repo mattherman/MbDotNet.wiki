@@ -121,6 +121,18 @@ const int port = 8080;
 client.DeleteImposter(port);
 ```
 
+### Retrieving Imposters ###
+
+Existing imposters can be retrieved for inspection or mock verification using the protocol-specific retrieval method on the client. For example, to retrieve an HTTP imposter:
+
+```
+client.GetHttpImposter(port);
+```
+
+If an imposter does not exist on the specified port, an ImposterNotFoundException will be thrown. If an imposter exists, but does not match the expected protocol, an InvalidProtocolException will be thrown.
+
+If mountebank has been run with the `--mock` flag, the returned object will have its `NumberOfRequests` and `Requests` properties populated. The `NumberOfRequests` property reports how many requests have been made to the imposter and the `Requests` collection will have specific information about each of those requests.
+
 ### More Examples ###
 
-The [_TutorialExamples.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Tests/TutorialExamples.cs) file in the MbDotNet.Tests project includes usage examples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
+The [_TutorialExamples.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Tests/TutorialExamples.cs) file in the MbDotNet.Tests project includes code samples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
