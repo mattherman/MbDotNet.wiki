@@ -1,4 +1,4 @@
-The following examples are for version 3.X.X of the package. If you are still using a previous version, please see [[Usage Examples (v1)|Usage Examples (v1)]] or [[Usage Examples (v2)|Usage Examples (v2)]].
+The following examples are for version 4.X.X of the package. If you are still using a previous version, please see [[Usage Examples (v1)|Usage Examples (v1)]], [[Usage Examples (v2)|Usage Examples (v2)]], or [[Usage Examples (v3)|Usage Examples (v3)]].
 
 ### Creating Imposters ###
 
