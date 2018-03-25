@@ -22,6 +22,8 @@ client.Submit(imposterList);
 
 ### Adding Stubs to Imposters ###
 
+**Simple Responses**
+
 This example shows how to add a stub to our imposter that will return a 400 status code.
 
 ```
@@ -37,6 +39,7 @@ imposter.AddStub().ReturnsJson(HttpStatusCode.OK, obj);
 
 If you would like to return plain text or a body of something other than XML or JSON, use the ReturnsBody method.
 
+**Complex Responses**
 If setting up a more complicated response, such as one including headers, the Returns method can be called with a created response object.
 
 ```
@@ -50,6 +53,7 @@ var response = new IsResponse<HttpResponseFields>(responseFields);
 
 imposter.AddStub().Returns(response);
 ```
+**Simple Predicates**
 
 Predicates can be specified on a stub as well. The following will return a response object if a request is made to the "/test" path.
 
@@ -62,6 +66,8 @@ A specific HTTP method can also be specified on the predicate.
 ```
 imposter.AddStub().ReturnsStatus(HttpStatusCode.MethodNotSupported).OnPathAndMethodEqual("/test", Method.Post);
 ```
+
+**Complex Predicates**
 
 Similar to responses, a more complicated predicate can be added using the On method.
 
@@ -82,6 +88,8 @@ imposter.AddStub().On(complexPredicate).ReturnsStatus(HttpStatusCode.BadRequest)
 Currently, the above method of predicate creation is required to be used for any supported predicate other than "equals".
 
 An alternate predicate constructor exists that will let you specify whether matches should be case sensitive (false by default), define a regex expression to remove prior to matching, or an xpath selector to that can be used to select values from an XML document.
+
+**Using Multiple Stubs/Predicates/Responses**
 
 Any number of stubs can be added to an imposter. If there are multiple, the stub with the first set of predicates to match the request will be used by mountebank.
 
@@ -104,6 +112,29 @@ var firstPredicate = new EqualsPredicate<HttpPredicateFields>(new HttpPredicateF
 var secondPredicate = new EqualsPredicate<HttpPredicateFields>(new HttpPredicateFields { Method = Method.Get});
 imposter.AddStub().ReturnsStatus(HttpStatus.OK).On(firstPredicate).On(secondPredicate);
 ```
+
+**Proxies**
+
+[Proxy responses](http://www.mbtest.org/docs/api/proxies) are also supported for all imposter types. A proxy can be created using the `ReturnsProxy` method of the stub:
+```
+var proxyImposter = client.CreateHttpImposter(5000);
+
+var predicateGenerators = new List<MatchesPredicate<HttpBooleanPredicateFields>>
+{
+    new MatchesPredicate<HttpBooleanPredicateFields>(new HttpBooleanPredicateFields
+    {
+        QueryParameters = true
+    })
+};
+
+proxyImposter.AddStub().ReturnsProxy(
+    new System.Uri($"http://sitetoproxyto.com"), 
+    ProxyMode.ProxyOnce, predicateGenerators);
+```
+
+This will create a proxy to "http://sitetoproxyto.com" using the provided predicate generators. In this case, we are using the HttpBooleanPredicateFields with QueryParameters set to true, which will result in predicates and proxy responses being generated based on the query parameters passed to the proxied site.
+
+You can also use the regular HttpPredicateFields in your predicate generators in order to generate predicates based on specific values.
 
 For more information on responses and predicates, see the mountebank documentation at http://www.mbtest.org.
 
