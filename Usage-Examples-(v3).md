@@ -135,4 +135,4 @@ If mountebank has been run with the `--mock` flag, the returned object will have
 
 ### More Examples ###
 
-The [_TutorialExamples.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Tests/TutorialExamples.cs) file in the MbDotNet.Tests project includes code samples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
+The [_DocumentationTests.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Acceptance.Tests/AcceptanceTests/DocumentationTests.cs) file in the MbDotNet.Acceptance.Tests project includes code samples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
