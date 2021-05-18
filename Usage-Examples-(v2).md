@@ -113,4 +113,4 @@ client.DeleteImposter(port);
 
 ### More Examples ###
 
-The [_DocumentationTests.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Acceptance.Tests/AcceptanceTests/DocumentationTests.cs) file in the MbDotNet.Acceptance.Tests project includes code samples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
+The [_DocumentationTests.cs_](https://github.com/mattherman/MbDotNet/blob/master/MbDotNet.Tests/Acceptance/DocumentationTests.cs) file in the MbDotNet.Acceptance.Tests project includes code samples for many of the examples shown in the [mountebank documentation](http://mbtest.org).
